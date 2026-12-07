@@ -1,0 +1,16 @@
+(() => {
+ const KEY='khayalCart'; const money=n=>`${new Intl.NumberFormat('ar-DZ').format(n)} دج`;
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+ const save=items=>{localStorage.setItem(KEY,JSON.stringify(items));updateBadges()};
+ function updateBadges(){const count=read().reduce((s,x)=>s+(Number(x.quantity)||0),0);document.querySelectorAll('.cart-count').forEach(el=>el.textContent=count)}
+ function renderCart(){const host=document.getElementById('cart-items');if(!host)return;const items=read();host.innerHTML='';
+  if(!items.length){host.innerHTML='<div class="empty-cart"><span>♡</span><h2>سلتكِ فارغة حالياً</h2><p>تصفحي عبايات خيال واختاري القطع التي أعجبتكِ.</p><a class="btn" href="shop.html">اكتشفي العبايات</a></div>';document.getElementById('cart-checkout').href='shop.html';}
+  let total=0,qty=0,hasUnknownPrice=false;
+  items.forEach(item=>{const product=(window.KHAYAL_PRODUCTS||{})[item.id];const name=product?.name||item.name||'منتج';const price=Number(product?.price??item.price);const known=Number.isFinite(price)&&price>0;const q=Math.max(1,Number(item.quantity)||1);qty+=q;if(known)total+=price*q;else hasUnknownPrice=true;
+   const row=document.createElement('article');row.className='cart-item';const img=document.createElement('img');img.src=product?.image||'images/abaya-placeholder.svg';img.alt=name;const info=document.createElement('div');info.className='cart-item-info';const title=document.createElement('h3');title.textContent=name;const priceEl=document.createElement('p');priceEl.textContent=known?money(price):'السعر يُضاف لاحقاً';const controls=document.createElement('div');controls.className='cart-controls';const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','تقليل الكمية');const number=document.createElement('span');number.textContent=q;const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','زيادة الكمية');const remove=document.createElement('button');remove.type='button';remove.className='remove-item';remove.textContent='إزالة';minus.onclick=()=>change(item.id,-1);plus.onclick=()=>change(item.id,1);remove.onclick=()=>{save(read().filter(x=>x.id!==item.id));renderCart()};controls.append(minus,number,plus,remove);info.append(title,priceEl,controls);row.append(img,info);host.append(row);
+  });
+  document.getElementById('cart-total-quantity').textContent=qty;document.getElementById('cart-subtotal').textContent=hasUnknownPrice?'تُضاف الأسعار لاحقاً':money(total);const checkout=document.getElementById('cart-checkout');if(items.length){checkout.href='shop.html';checkout.textContent='العودة إلى المتجر لمتابعة الطلب';}
+ }
+ function change(id,delta){const items=read();const item=items.find(x=>x.id===id);if(item){item.quantity=Math.max(1,Math.min(20,(Number(item.quantity)||1)+delta));save(items);renderCart()}}
+ document.addEventListener('DOMContentLoaded',()=>{updateBadges();renderCart()});updateBadges();
+})();

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تفاصيل العباية والسعر والمقاسات وطلب المنتج وقراءة تقييمات الزبائن في متجر خيال.">
+  <meta name="keywords" content="تفاصيل عباية، سعر عباية، مقاسات عبايات، تقييمات العبايات، متجر خيال">
+  <meta name="theme-color" content="#f2e7df">
+  <title>تفاصيل المنتج | خيال</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="logo-wrap" href="index.html" aria-label="خيال - الرئيسية"><img src="images/logo.png" alt="شعار خيال"></a>
+  <div class="brand-name">خيال</div>
+  <div class="brand-sub">KHAYAL · ABAYA BOUTIQUE</div>
+  <nav class="side-nav" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a>
+<a class="active" href="shop.html">المتجر</a>
+<a href="collections.html">المجموعات الجديدة</a>
+<a class="cart-nav" href="cart.html">السلة <span class="cart-count" aria-label="عدد المنتجات في السلة">0</span></a>
+<a href="about.html">من نحن</a>
+<a href="contact.html">اتصل بنا</a></nav>
+  <div class="sidebar-bottom">أناقة تليق بكِ
+    <div class="social"><span>Instagram</span><span>Facebook</span></div>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="container">
+    <div class="topline"><a href="shop.html">العودة إلى المتجر</a><span class="mini-brand">خيال</span></div>
+
+    <section class="product-detail">
+      <div class="product-detail-image">
+        <img id="product-image" src="images/abaya-placeholder.svg" alt="صورة المنتج">
+      </div>
+      <div class="product-detail-info">
+        <span class="eyebrow">من اختيارات خيال</span>
+        <h1 id="product-name">اسم المنتج</h1>
+        <p id="product-description">وصف المنتج</p>
+        <div class="detail-price" id="product-price">السعر يُضاف لاحقاً</div>
+        <div class="available-sizes">
+          <strong>المقاسات المتوفرة:</strong>
+          <span id="product-sizes">تُضاف المقاسات لاحقاً</span>
+        </div>
+        <button class="btn" id="add-to-cart" type="button">أضف إلى السلة</button>
+        <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="section-head">
+        <span class="eyebrow">خطوة واحدة تفصلكِ عن طلبكِ</span>
+        <h2>إتمام الطلب</h2>
+        <p>أدخلي معلوماتكِ، وسيتم تحديث ملخص الطلب تلقائياً.</p>
+      </div>
+
+      <form id="order-form" class="order-layout">
+        <div class="order-fields">
+          <div class="form-row">
+            <label for="full-name">الاسم الكامل</label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="أدخلي اسمكِ الكامل">
+          </div>
+          <div class="form-row">
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{8,15}" placeholder="مثال: 0550123456">
+          </div>
+          <div class="form-row">
+            <label for="wilaya">الولاية</label>
+            <select id="wilaya" name="wilaya" required>
+              <option value="">اختاري الولاية</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="commune">البلدية</label>
+            <select id="commune" name="commune" required disabled>
+              <option value="">اختاري الولاية أولاً</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="unit-price">سعر المنتج</label>
+            <input id="unit-price" type="text" readonly value="يُحدّد لاحقاً">
+          </div>
+          <div class="form-row">
+            <label for="quantity">الكمية</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+          </div>
+        </div>
+
+        <aside class="order-summary">
+          <h3>ملخص الطلب</h3>
+          <div class="summary-line"><span>سعر المنتج</span><strong id="summary-unit">يُحدّد لاحقاً</strong></div>
+          <div class="summary-line"><span>الكمية</span><strong id="summary-quantity">1</strong></div>
+          <div class="summary-line"><span>سعر التوصيل</span><strong id="summary-shipping">اختاري الولاية</strong></div>
+          <div class="summary-total"><span>السعر الإجمالي</span><strong id="summary-total">يُحدّد لاحقاً</strong></div>
+          <p class="summary-note">يُحسب الإجمالي وفق المعادلة: (سعر المنتج × الكمية) + سعر التوصيل.</p>
+          <p class="summary-note">ملاحظة: أسعار التوصيل المعروضة تجريبية لأغراض المشروع، وقد تختلف الأسعار الفعلية حسب شركة التوصيل.</p>
+          <button class="btn order-submit" type="submit">تأكيد الطلب</button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </aside>
+      </form>
+    </section>
+
+
+    <section class="reviews-section" id="reviews">
+      <div class="section-head"><span class="eyebrow">آراؤكن تهمنا</span><h2>تقييمات ومراجعات الزبائن</h2><p>شاركي تجربتكِ وساعدي زبائن خيال الأخريات على اختيار ما يناسبهن.</p></div>
+      <div class="reviews-grid">
+        <form id="review-form" class="review-form">
+          <h3>أضيفي مراجعتكِ</h3>
+          <div class="form-row"><label>تقييمكِ من 5 نجوم</label><div class="star-picker" role="radiogroup" aria-label="اختاري تقييماً من خمس نجوم">
+            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 نجوم">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 نجوم">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 نجوم">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="نجمتان">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="نجمة واحدة">★</label>
+          </div></div>
+          <div class="form-row"><label for="review-text">مراجعتكِ</label><textarea id="review-text" name="review" required minlength="5" maxlength="500" placeholder="اكتبي رأيكِ في المنتج..."></textarea></div>
+          <div class="form-row"><label for="review-name">الاسم</label><input id="review-name" name="name" required maxlength="60" placeholder="اسمكِ"></div>
+          <div class="form-row"><label for="review-email">البريد الإلكتروني</label><input id="review-email" name="email" type="email" required placeholder="name@example.com"><small class="privacy-note">لن يتم نشر بريدكِ الإلكتروني أو عرضه للزوار.</small></div>
+          <button class="btn" type="submit">إرسال المراجعة</button><p id="review-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <div class="reviews-list-wrap"><h3>مراجعات من زبائن خيال</h3><p class="demo-note">مراجعات توضيحية تجريبية لأغراض عرض المشروع.</p><div id="reviews-list" class="reviews-list"></div></div>
+      </div>
+    </section>
+
+    <footer class="footer">© 2026 <strong>خيال</strong> — جميع الحقوق محفوظة</footer>
+  </div>
+</main>
+<script src="products.js"></script>
+<script src="product.js"></script>
+<script src="cart.js"></script>
+<script src="reviews.js"></script>
+</body>
+</html>

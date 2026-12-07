@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900" viewBox="0 0 700 900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7eee8"/><stop offset="1" stop-color="#ead8d0"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b796c"/><stop offset="1" stop-color="#604b43"/></linearGradient>
+</defs>
+<rect width="700" height="900" fill="url(#bg)"/>
+<circle cx="350" cy="330" r="210" fill="#fff" opacity=".22"/>
+<path d="M350 170 C315 170 292 198 292 232 C292 260 307 280 326 292 L280 335 C250 364 236 415 225 500 L175 830 Q350 875 525 830 L475 500 C464 415 450 364 420 335 L374 292 C393 280 408 260 408 232 C408 198 385 170 350 170Z" fill="url(#cloth)"/>
+<path d="M326 292 Q350 325 374 292 L410 830 L290 830Z" fill="#b99a8d" opacity=".45"/>
+<path d="M280 335 Q350 385 420 335" fill="none" stroke="#ead8d0" stroke-width="5" opacity=".8"/>
+<text x="350" y="875" text-anchor="middle" font-family="serif" font-size="22" fill="#806456" letter-spacing="5">KHAYAL</text>
+</svg>
